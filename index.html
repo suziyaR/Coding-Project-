@@ -1,14 +1,46 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My First Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text Summarizer</title>
 </head>
 <body>
-    <h1>Welcome to My Website!</h1>
-    <p>I am learning coding with AI.</p>
-    <button onclick="alert('Hello!')">
-        Click Me
+
+    <h1>AI Text Summarizer</h1>
+    <p>Make long text shorter and easier to understand.</p>
+
+    <textarea
+        id="inputText"
+        placeholder="Paste your text here..."
+        rows="10">
+    </textarea>
+
+    <br><br>
+
+    <button onclick="summarizeText()">
+        Summarize Text
     </button>
+
+    <h2>Summary</h2>
+    <p id="result">Your summary will appear here.</p>
+
+    <script>
+        function summarizeText() {
+            let text = document.getElementById("inputText").value;
+
+            if (text.trim() === "") {
+                alert("Please enter some text!");
+                return;
+            }
+
+            let words = text.split(" ");
+            let summary = words.slice(0, 20).join(" ");
+
+            document.getElementById("result").innerText = summary;
+        }
+    </script>
+
 </body>
 </html>
