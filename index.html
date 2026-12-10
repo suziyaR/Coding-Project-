@@ -2,45 +2,215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Text Summarizer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold AI - Text Summarizer</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #090909;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    padding: 25px 16px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.logo {
+    color: #d6ad52;
+    font-size: 15px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: #d6ad52;
+}
+
+.subtitle {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.card {
+    background: #151515;
+    border: 1px solid #393020;
+    border-radius: 16px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    color: #d6ad52;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+textarea {
+    width: 100%;
+    min-height: 190px;
+    background: #090909;
+    color: white;
+    border: 1px solid #454039;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 15px;
+    resize: vertical;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #d6ad52;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 17px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #f3d58a, #bd8d32);
+    color: #111;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.result {
+    white-space: pre-wrap;
+    color: #ddd;
+    line-height: 1.7;
+    min-height: 55px;
+    overflow-wrap: anywhere;
+}
+
+.copy {
+    background: transparent;
+    color: #d6ad52;
+    border: 1px solid #d6ad52;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-top: 35px;
+}
+</style>
 </head>
+
 <body>
 
-    <h1>AI Text Summarizer</h1>
-    <p>Make long text shorter and easier to understand.</p>
+<div class="container">
+
+<header>
+    <div class="logo">✦ GOLD AI ✦</div>
+    <h1>AI Text <span>Summarizer</span></h1>
+    <p class="subtitle">
+        Transform long text into short and meaningful summaries.
+    </p>
+</header>
+
+<div class="card">
+
+    <label for="inputText">YOUR TEXT</label>
 
     <textarea
         id="inputText"
-        placeholder="Paste your text here..."
-        rows="10">
-    </textarea>
-
-    <br><br>
+        placeholder="Paste your long text here..."
+    ></textarea>
 
     <button onclick="summarizeText()">
-        Summarize Text
+        ✨ Summarize Text
     </button>
 
-    <h2>Summary</h2>
-    <p id="result">Your summary will appear here.</p>
+</div>
 
-    <script>
-        function summarizeText() {
-            let text = document.getElementById("inputText").value;
+<div class="card">
 
-            if (text.trim() === "") {
-                alert("Please enter some text!");
-                return;
-            }
+    <label>YOUR SUMMARY</label>
 
-            let words = text.split(" ");
-            let summary = words.slice(0, 20).join(" ");
+    <p class="result" id="result">
+        Your summary will appear here...
+    </p>
 
-            document.getElementById("result").innerText = summary;
-        }
-    </script>
+    <button class="copy" onclick="copySummary()">
+        Copy Summary
+    </button>
+
+</div>
+
+<footer>
+    © 2026 GOLD AI · Made with passion
+</footer>
+
+</div>
+
+<script>
+
+function summarizeText() {
+
+    let text = document.getElementById("inputText").value.trim();
+
+    if (text === "") {
+        alert("Please enter some text!");
+        return;
+    }
+
+    let words = text.split(/\s+/);
+
+    let summary = words.slice(0, 20).join(" ");
+
+    if (words.length > 20) {
+        summary += "...";
+    }
+
+    document.getElementById("result").innerText = summary;
+}
+
+function copySummary() {
+
+    let text = document.getElementById("result").innerText;
+
+    if (text === "Your summary will appear here...") {
+        alert("Please generate a summary first!");
+        return;
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+            .then(() => alert("Summary copied!"))
+            .catch(() => alert("Copy failed. Please try again."));
+    } else {
+        alert("Clipboard is not available in this browser.");
+    }
+}
+
+</script>
 
 </body>
 </html>
